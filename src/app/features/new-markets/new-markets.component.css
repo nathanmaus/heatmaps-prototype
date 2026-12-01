@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+/* Outlines stay 1px however far the map is zoomed. */
+.nm-map path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.nm-label {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-medium);
+  fill: var(--text-strong);
+  stroke: var(--surface-card);
+  paint-order: stroke;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

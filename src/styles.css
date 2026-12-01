@@ -1,0 +1,11 @@
+/* SubcontractorHub Design System, copied from nathanmaus/subhub-design-system (branch chart-teal-token,
+   which adds the pending chart-teal token). Replace these copies with the design system package when
+   engineering publishes one. Never edit them here: change tokens.json in the design system instead. */
+@import './styles/ds/fonts.css';
+@import './styles/ds/tokens.css';
+@import './styles/ds/base.css';
+@import './styles/ds/chart-palette.css';
+
+body {
+  background: var(--surface-page);
+}

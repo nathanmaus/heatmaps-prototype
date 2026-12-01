@@ -1,0 +1,423 @@
+@let vm = view();
+<div
+  [attr.data-theme]="vm.themeAttr"
+  style="
+    font-family: var(--font-sans);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  "
+>
+  <div style="display: flex">
+    <ds-button variant="ghost" size="sm" icon="arrow-left" (click)="vm.back($event)"
+      >Back to dashboard</ds-button
+    >
+  </div>
+  <div style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0">
+    <div
+      style="
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2) var(--space-3);
+      "
+    >
+      <h1 style="margin: 0; font: var(--type-h2); color: var(--text-strong)">{{ vm.d.name }}</h1>
+      <ds-badge [tone]="vm.d.status.tone">{{ vm.d.status.label }}</ds-badge>
+    </div>
+    <p style="margin: 0; font: var(--type-body-sm); color: var(--text-muted)">{{ vm.d.subline }}</p>
+  </div>
+  <div class="mi-grid">
+    <div class="mi-span3 mi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; flex-direction: column; gap: var(--space-1)">
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">
+              {{ vm.d.headline }}
+            </h2>
+            <p style="margin: 0; font: var(--type-body-sm); color: var(--text-muted)">
+              {{ vm.d.compareText }}
+            </p>
+          </div>
+          @for (g of vm.d.groups; track $index) {
+            <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+              <span
+                style="
+                  font: var(--type-eyebrow);
+                  letter-spacing: var(--tracking-eyebrow);
+                  text-transform: uppercase;
+                  color: var(--text-muted);
+                "
+                >{{ g.label }}</span
+              >
+              <ul
+                style="
+                  list-style: none;
+                  margin: 0;
+                  padding: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-4);
+                "
+              >
+                @for (i of g.items; track $index) {
+                  <li
+                    style="
+                      display: grid;
+                      grid-template-columns: 32px minmax(0, 1fr);
+                      gap: var(--space-3);
+                      align-items: start;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      [attr.style]="
+                        'width: 32px; height: 32px; border-radius: var(--radius-control); display: flex; align-items: center; justify-content: center; background: ' +
+                        i.bg
+                      "
+                    >
+                      <ds-icon [name]="i.icon" [size]="vm.iconSize" [color]="i.color"></ds-icon>
+                    </span>
+                    <span
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--space-1);
+                        min-width: 0;
+                      "
+                    >
+                      <span style="font: var(--type-label); color: var(--text-strong)">{{
+                        i.title
+                      }}</span>
+                      <span style="font: var(--type-body-sm); color: var(--text-muted)">{{
+                        i.detail
+                      }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </ds-card>
+    </div>
+    <div class="mi-span1 mi-fill mi-loc" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card
+        padding="var(--card-pad)"
+        style="width: 100%; height: 100%; min-width: 0; box-sizing: border-box"
+      >
+        <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">Location</h2>
+        <div
+          style="
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+          "
+        >
+          <div
+            class="mi-locmap"
+            style="
+              position: relative;
+              flex: 1 1 auto;
+              min-height: 0;
+              border-radius: var(--radius-control);
+              overflow: hidden;
+              background: var(--surface-sunken);
+            "
+          >
+            <svg
+              [attr.viewBox]="vm.d.locatorBox"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              [attr.aria-label]="vm.mapLabel"
+              style="position: absolute; inset: 0; display: block; width: 100%; height: 100%"
+            >
+              @for (n of vm.d.loc; track $index) {
+                <path
+                  [attr.d]="n.d"
+                  [attr.style]="
+                    'fill: ' +
+                    n.fill +
+                    '; fill-rule: evenodd; stroke: ' +
+                    n.stroke +
+                    '; stroke-width: ' +
+                    n.sw +
+                    '; stroke-linejoin: round'
+                  "
+                ></path>
+              }
+            </svg>
+          </div>
+        </div>
+        @if (vm.hasLocNote) {
+          <p style="margin: 0; font: var(--type-body-xs); color: var(--text-muted)">
+            {{ vm.d.locNote }}
+          </p>
+        }
+      </ds-card>
+    </div>
+    @for (s of vm.d.stats; track $index) {
+      <div class="mi-fill mi-stat" style="min-width: 0; align-self: stretch; display: grid">
+        <ds-stat-card
+          [label]="s.label"
+          [value]="s.value"
+          [delta]="s.delta"
+          [deltaDirection]="s.dir"
+          [footnote]="s.foot"
+        ></ds-stat-card>
+      </div>
+    }
+    <div class="mi-span4" style="min-width: 0">
+      <ds-chart-card [title]="vm.d.jobsChart.title" [subtitle]="vm.d.jobsChart.subtitle">
+        <ds-bar-chart
+          [data]="vm.d.jobsChart.data"
+          [series]="vm.d.jobsChart.series"
+          [height]="vm.chartH"
+          [valueFormat]="vm.jobFmt"
+          [tickFormat]="vm.jobFmt"
+          [ariaLabel]="vm.jobsAria"
+        ></ds-bar-chart>
+      </ds-chart-card>
+    </div>
+    <div class="mi-span2 mi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; align-items: center; gap: var(--space-3)">
+            <ds-icon name="electric-tower" [size]="vm.headIcon" color="var(--text-muted)"></ds-icon>
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">Utilities</h2>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            @for (u of vm.d.utilities; track $index) {
+              <li class="mi-row">
+                <span
+                  style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                >
+                  <span style="font: var(--type-label); color: var(--text-strong)">{{
+                    u.name
+                  }}</span>
+                  <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
+                    u.sub
+                  }}</span>
+                  <span style="font: var(--type-body-xs); color: var(--text-body)">{{
+                    u.how
+                  }}</span>
+                </span>
+                <ds-badge [tone]="u.badge.tone">{{ u.badge.label }}</ds-badge>
+              </li>
+            }
+          </ul>
+        </div>
+      </ds-card>
+    </div>
+    <div class="mi-span2 mi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; align-items: center; gap: var(--space-3)">
+            <ds-icon name="building-bank" [size]="vm.headIcon" color="var(--text-muted)"></ds-icon>
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">
+              Permit offices
+            </h2>
+          </div>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, minmax(0, 1fr));
+              gap: var(--space-2);
+            "
+          >
+            @for (k of vm.ahjCounts; track $index) {
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-1);
+                  padding: var(--space-3);
+                  border-radius: var(--radius-control);
+                  background: var(--surface-sunken);
+                "
+              >
+                <span
+                  style="
+                    font: var(--type-h4);
+                    color: var(--text-strong);
+                    font-variant-numeric: tabular-nums;
+                  "
+                  >{{ k.value }}</span
+                >
+                <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
+                  k.label
+                }}</span>
+              </div>
+            }
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            @for (a of vm.ahjShown; track $index) {
+              <li class="mi-row">
+                <span
+                  style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                >
+                  <span style="font: var(--type-label); color: var(--text-strong)">{{
+                    a.name
+                  }}</span>
+                  <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
+                    a.sub
+                  }}</span>
+                </span>
+                <ds-badge [tone]="a.badge.tone">{{ a.badge.label }}</ds-badge>
+              </li>
+            }
+          </ul>
+          @if (vm.canExpand) {
+            <div style="display: flex">
+              <ds-button
+                variant="ghost"
+                size="sm"
+                [iconTrailing]="vm.expandIcon"
+                (click)="vm.toggleAll($event)"
+                >{{ vm.expandLabel }}</ds-button
+              >
+            </div>
+          }
+        </div>
+      </ds-card>
+    </div>
+    <div class="mi-span2 mi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; align-items: center; gap: var(--space-3)">
+            <ds-icon name="cash" [size]="vm.headIcon" color="var(--text-muted)"></ds-icon>
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">Incentives</h2>
+          </div>
+          @if (vm.hasIncentives) {
+            <ul style="list-style: none; margin: 0; padding: 0">
+              @for (i of vm.d.incentives; track $index) {
+                <li class="mi-row">
+                  <span
+                    style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                  >
+                    <span style="font: var(--type-label); color: var(--text-strong)">{{
+                      i.name
+                    }}</span>
+                    <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
+                      i.sub
+                    }}</span>
+                  </span>
+                  <ds-badge [tone]="i.badge.tone">{{ i.badge.label }}</ds-badge>
+                </li>
+              }
+            </ul>
+          }
+          @if (vm.noIncentives) {
+            <p
+              style="
+                margin: 0;
+                padding: var(--space-4);
+                font: var(--type-body-sm);
+                color: var(--text-muted);
+                background: var(--surface-sunken);
+                border-radius: var(--radius-control);
+              "
+            >
+              No open or waitlisted incentives for these utilities.
+            </p>
+          }
+          <p style="margin: 0; font: var(--type-body-xs); color: var(--text-muted)">
+            {{ vm.d.closedNote }}
+          </p>
+        </div>
+      </ds-card>
+    </div>
+    <div class="mi-span2 mi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; align-items: center; gap: var(--space-3)">
+            <ds-icon name="legal" [size]="vm.headIcon" color="var(--text-muted)"></ds-icon>
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">Requirements</h2>
+          </div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            @for (r of vm.d.rules; track $index) {
+              <li class="mi-row">
+                <span
+                  style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                >
+                  <span style="font: var(--type-label); color: var(--text-strong)">{{
+                    r.title
+                  }}</span>
+                  <span style="font: var(--type-body-xs); color: var(--text-body)">{{
+                    r.text
+                  }}</span>
+                </span>
+                <ds-badge [tone]="r.badge.tone">{{ r.badge.label }}</ds-badge>
+              </li>
+            }
+          </ul>
+        </div>
+      </ds-card>
+    </div>
+    <div class="mi-span4" style="min-width: 0">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; flex-direction: column; gap: var(--space-1)">
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">
+              Before you start in {{ vm.d.short }}
+            </h2>
+            <p style="margin: 0; font: var(--type-body-sm); color: var(--text-muted)">
+              Gaps in the research and set-up steps, from the database’s application prep template.
+            </p>
+          </div>
+          <ol
+            style="
+              list-style: none;
+              margin: 0;
+              padding: 0;
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+              gap: var(--space-4) var(--space-6);
+            "
+          >
+            @for (s of vm.d.steps; track $index) {
+              <li
+                style="
+                  display: grid;
+                  grid-template-columns: 32px minmax(0, 1fr);
+                  gap: var(--space-3);
+                  align-items: start;
+                "
+              >
+                <span
+                  aria-hidden="true"
+                  style="
+                    width: 32px;
+                    height: 32px;
+                    border-radius: var(--radius-pill);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: var(--surface-sunken);
+                    font: var(--type-label);
+                    color: var(--text-strong);
+                    font-variant-numeric: tabular-nums;
+                  "
+                  >{{ s.n }}</span
+                >
+                <span
+                  style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                >
+                  <span style="font: var(--type-label); color: var(--text-strong)">{{
+                    s.title
+                  }}</span>
+                  <span style="font: var(--type-body-sm); color: var(--text-muted)">{{
+                    s.detail
+                  }}</span>
+                </span>
+              </li>
+            }
+          </ol>
+        </div>
+      </ds-card>
+    </div>
+  </div>
+</div>

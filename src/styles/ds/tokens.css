@@ -1,0 +1,603 @@
+/* SubcontractorHub Design System — generated from tokens.json. Link this one file. */
+:root, [data-theme="light"] {
+  --blue-800: #002499; /* Primary action, pressed state. Deepest blue on the ramp. */
+  --blue-900: #16255c; /* Deepest blue. Brand and info surfaces in dark. */
+  --blue-700: #0031cc; /* Primary action, hover state. Text on blue-100 for info status. */
+  --blue-600: #003cff; /* The SubHub blue. Primary action fill, link text, active tab underline, chart series 1. */
+  --blue-500: #3363ff; /* Lighter brand blue for illustration and chart fills. Not for text on white. */
+  --blue-400: #5c7bff; /* Focus ring hue and blueprint linework. Not for text on white. */
+  --blue-300: #8fa3df; /* Chart series 3 and decorative slabs. Never text. */
+  --blue-200: #c9d2e8; /* Focus ring glow, badge borders, chart series 5. */
+  --blue-100: #e7ecfb; /* Brand-subtle surface: info status background, ghost button hover, brand cards. */
+  --amber-700: #a8760a; /* Text on amber-100. The only amber dark enough for body text on a light surface. */
+  --amber-600: #e09e0a; /* Accent action, hover state. */
+  --amber-500: #feb517; /* The SubHub amber. Accent fill, AI marker, link hover, focal element. Never body text on white. */
+  --amber-300: #ffd166; /* Illustration highlight and blueprint glow edges. */
+  --amber-200: #ffe7a8; /* Text selection background. */
+  --amber-100: #fff6e0; /* Accent-subtle and AI-subtle surface, warning status background. */
+  --violet-600: #7C3AED; /* Data-visualisation ramp. Third chart series in light mode. Charts only, never UI. */
+  --violet-400: #9F67F5; /* Data-visualisation ramp. Third chart series in dark mode. Charts only, never UI. */
+  --teal-600: #0F8A7E; /* Data-visualisation ramp. Single-hue teal for map and heatmap shading in light mode. Charts only, never UI. */
+  --teal-400: #2DD4BF; /* Data-visualisation ramp. Single-hue teal for map and heatmap shading in dark mode. Charts only, never UI. */
+  --ink-990: #0c0d12; /* Dark theme only: top bar, sidebar, sunken wells and table headers. */
+  --ink-980: #101218; /* Dark theme only: page. */
+  --ink-960: #181a22; /* Dark theme only: card. */
+  --ink-950: #191b24; /* Inverse surface: dark panels, blueprint banners, app footers. */
+  --ink-940: #22252f; /* Dark theme only: hover fill, neutral pill, empty track. */
+  --ink-930: #262a35; /* Dark theme only: subtle border. Between ink-900 and ink-950. */
+  --ink-900: #2c2f3e; /* Strong text, dark button fill, chart series 4. */
+  --ink-800: #3b4050; /* Dark button hover. */
+  --ink-700: #565d6e; /* Body text and strong borders. Passes 4.5:1 on white and on ink-050. */
+  --ink-600: #6b7180; /* Muted text: hints, footnotes, quiet icon buttons. 4.5:1 on white. */
+  --ink-500: #8a91a1; /* Subtle text: eyebrows, placeholders, table headers. 24px+ or non-text only. */
+  --ink-400: #a7aec0; /* Text on dark surfaces, status dots for draft. Not text on white. */
+  --ink-300: #c2c7d2; /* Default control border, switch off-state track. */
+  --ink-200: #d8dce5; /* Subtle border on cards and table rows, disabled control fill. */
+  --ink-100: #e9ebef; /* Page background, neutral badge and status fill. */
+  --ink-050: #f7f8fa; /* Sunken surface: table headers, secondary button hover. */
+  --white: #ffffff; /* Card surface, text on blue and ink fills, switch thumb. */
+  --green-700: #07784f; /* Success text on green-100 and positive deltas. */
+  --green-900: #0b2f22; /* Deepest green. Success surfaces in dark. */
+  --green-600: #0e9f6e; /* Success dot and chart positives. Not text on white. */
+  --green-300: #5fd6a6; /* Light green. Success text in dark. */
+  --green-100: #ddf5ea; /* Success status background. */
+  --yellow-700: #a8760a; /* Warning text. Same value as amber-700; kept as the status-ramp name. */
+  --yellow-900: #3a2a0a; /* Deepest yellow. Warning surfaces in dark. */
+  --yellow-600: #e09e0a; /* Warning dot. Not text on white. */
+  --yellow-100: #fff6e0; /* Warning status background. Same value as amber-100. */
+  --red-700: #a81c1c; /* Danger text on red-100 and negative deltas. */
+  --red-900: #3a1c1c; /* Deepest red. Danger surfaces in dark. */
+  --red-600: #dc2b2b; /* Invalid field border, required asterisk, danger dot. */
+  --red-300: #f08f8f; /* Light red. Danger text in dark. */
+  --red-100: #fce4e4; /* Danger status background. */
+  --edge-pink: #ff5fc8; /* Edge ramp. Eave edges in the design tool. Map linework only, never text. */
+  --edge-lime: #b6f23c; /* Edge ramp. Valley edges in the design tool. Map linework only. */
+  --edge-cyan: #2ed3f0; /* Edge ramp. Hip edges in the design tool. Map linework only. */
+  --edge-violet: #7c3aed; /* Edge ramp. Ridge edges in the design tool. Map linework only. */
+  --edge-maroon: #8b1e2b; /* Edge ramp. Rake edges in the design tool. Map linework only. */
+  --edge-red: #ef4444; /* Edge ramp. Wall flashing in the design tool. Map linework only. */
+  --edge-teal: #2ee6c5; /* Edge ramp. Step flashing in the design tool. Map linework only. */
+  --edge-blue: #3b82f6; /* Edge ramp. Parapet edges in the design tool. Map linework only. */
+  --edge-green: #22c55e; /* Edge ramp. Transition edges in the design tool. Map linework only. */
+  --foliage-500: #3a7032; /* Tree foliage. The one base green for every tree; the tool varies it slightly per tree. */
+  --bark-500: #6b4a32; /* Tree trunks. The one base brown for every tree; the tool varies it slightly per tree. */
+  --text-strong: var(--ink-900); /* `ink-900` light · `ink-050` dark. Headings, table cell emphasis, stat values, active tab labels. */
+  --text-body: var(--ink-700); /* `ink-700` light · `ink-200` dark. Default paragraph and control text. */
+  --text-muted: var(--ink-600); /* `ink-600` light · `ink-300` dark. Hints, footnotes, inactive tab labels, quiet icon buttons. */
+  --text-subtle: var(--ink-500); /* `ink-500` light · `ink-400` dark. Eyebrows, placeholders, table column headers, input affixes. 12px+ only. */
+  --text-inverse: var(--white); /* `white` light · `ink-950` dark. Text on an inverse SURFACE — a dark panel in light mode, a light panel in dark. For a label on a blue or ink fill use text-on-brand. */
+  --text-on-brand: var(--white); /* `white`, both modes. Label on a blue or ink FILL — primary and dark buttons, solid icon buttons, the menu badge. Not text-inverse: that means text on an inverse SURFACE, which flips dark in dark mode. A brand fill stays blue in both themes, so its label stays white. */
+  --text-on-dark: var(--ink-400); /* `ink-400`, both modes. Secondary text on ink-950 panels. */
+  --text-link: var(--blue-600); /* `blue-600` light · `blue-300` dark. Link text and ghost button label. */
+  --text-link-hover: var(--amber-500); /* `amber-500`, both modes. Link hover. Reserve for links; amber is not a body-text colour. */
+  --icon-default: var(--ink-950); /* `ink-950` light · `ink-050` dark. Fallback colour for an icon with no label beside it: a standalone Icon, or an SVG file used directly. Icons inside a control or next to text use currentColor instead, so they always match their label. */
+  --surface-page: var(--ink-100); /* `ink-100` light · `ink-980` dark. App and site page background. */
+  --surface-card: var(--white); /* `white` light · `ink-960` dark. Cards, tables, fields, menus. */
+  --surface-sunken: var(--ink-050); /* `ink-050` light · `ink-990` dark. Table headers, inset wells, secondary button hover. */
+  --surface-chrome: var(--white); /* `white` light · `ink-990` dark. App chrome: the top bar and sidebar, one step below the page in dark so the content leads. */
+  --surface-inverse: var(--ink-950); /* `ink-950` light · `ink-050` dark. Blueprint banners, dark panels, inverse cards. */
+  --surface-ink: var(--ink-900); /* `ink-900` light · `ink-800` dark. Dark button and skewed slab fills. */
+  --surface-brand: var(--blue-600); /* `blue-600`, both modes. Primary action fill and brand slabs. */
+  --surface-brand-subtle: var(--blue-100); /* `blue-100` light · `blue-900` dark. Brand cards, info status, ghost hover. */
+  --surface-accent: var(--amber-500); /* `amber-500`, both modes. Accent action fill and the amber banner ground. */
+  --surface-accent-subtle: var(--amber-100); /* `amber-100` light · `yellow-900` dark. Accent and AI badge fill, warning status. */
+  --surface-ai-subtle: var(--amber-100); /* `amber-100` light · `yellow-900` dark. The AI marker ground. AI is amber on ink, or amber-tinted on light; never its own hue. */
+  --surface-hover: var(--ink-100); /* `ink-100` light · `ink-940` dark. Hover fill for quiet controls (icon buttons, remove buttons, list rows) and small count bubbles on cards. */
+  --border-subtle: var(--ink-200); /* `ink-200` light · `ink-930` dark. Card edges, table row rules, tab underline track. */
+  --border-default: var(--ink-300); /* `ink-300` light · `ink-800` dark. Resting border on inputs, selects and outline buttons. */
+  --border-strong: var(--ink-700); /* `ink-700` light · `ink-400` dark. High-contrast dividers and print rules. */
+  --border-brand: var(--blue-600); /* `blue-600` light · `blue-400` dark. Focused field border. */
+  --border-accent: var(--amber-500); /* `amber-500`, both modes. Accent edge on AI and highlight surfaces. */
+  --border-inverse: rgba(255, 255, 255, 0.12); /* Literal: `rgba(255, 255, 255, 0.12)` light · `rgba(0, 0, 0, 0.12)` dark. Dividers on ink-950 panels. */
+  --text-accent: var(--amber-700); /* Accent and AI-marker label text on accent-subtle grounds. `amber-700` light · `amber-300` dark. */
+  --text-accent-inverse: var(--amber-500); /* The AI marker on an inverse panel. `amber-500` on ink-950 in light · `amber-700` on the light inverse panel in dark. */
+  --text-brand: var(--blue-800); /* Text on brand-subtle grounds: brand cards, menu feature rows. `blue-800` light · `blue-200` dark. */
+  --text-on-inverse: var(--ink-200); /* Body text on surface-inverse panels. `ink-200` light · `ink-700` dark, where the inverse panel turns light. */
+  --text-on-accent: var(--ink-900); /* Labels on amber fills (accent button). `ink-900` in both themes: amber never takes white. */
+  --border-brand-subtle: var(--blue-200); /* Edge of brand-subtle surfaces: brand badges and cards. `blue-200` light · `blue-700` dark. */
+  --border-danger: var(--red-600); /* Invalid field border. `red-600` light · `red-300` dark. */
+  --surface-inverse-subtle: rgba(255, 255, 255, 0.12); /* Quiet fill for chips on a surface-inverse panel. White 12% light · ink-950 8% dark. */
+  --scrollbar-thumb: var(--ink-500); /* `ink-500`, both themes. The overlay scroll thumb drawn by bundle.js. There is no track. */
+  --track-default: var(--ink-200); /* `ink-200` light · `ink-940` dark. The empty track of progress bars, sliders and progress rings on light surfaces; the filled part uses action-primary. */
+  --track-inverse: rgba(255, 255, 255, 0.16); /* Literal: `rgba(255, 255, 255, 0.16)` light · `rgba(0, 0, 0, 0.16)` dark. The empty track of progress bars and sliders on ink-950 panels. */
+  --track-fill: var(--blue-600); /* `blue-600` light · `blue-400` dark. The filled part of progress bars, sliders, progress rings and spinners, on track-default. Lightens in dark so it keeps contrast on dark panels. */
+  --action-primary: var(--blue-600); /* `blue-600`, both modes. Primary button, switch on-state, active tab underline. */
+  --action-primary-hover: var(--blue-700); /* `blue-700` light · `blue-500` dark. Primary button hover. */
+  --action-primary-active: var(--blue-800); /* `blue-800` light · `blue-400` dark. Primary button pressed. */
+  --action-secondary: var(--ink-900); /* `ink-900` light · `ink-700` dark. Dark button fill. */
+  --action-secondary-hover: var(--ink-800); /* `ink-800` light · `ink-600` dark. Dark button hover. */
+  --action-accent: var(--amber-500); /* `amber-500`, both modes. Accent button fill. Pair with ink-900 label, never white. */
+  --action-accent-hover: var(--amber-600); /* `amber-600` light · `amber-300` dark. Accent button hover. */
+  --action-disabled-bg: var(--ink-200); /* `ink-200` light · `ink-940` dark. Disabled control fill. */
+  --action-disabled-text: var(--ink-500); /* `ink-500` light · `ink-600` dark. Disabled control label. Intentionally below 4.5:1 to read as unavailable. */
+  --action-danger: var(--red-600); /* `red-600`. Destructive button fill (Delete, Discard). White text passes 4.7:1. */
+  --action-danger-hover: var(--red-700); /* `red-700`. Destructive button hover. */
+  --focus-ring: var(--blue-400); /* `blue-400`, both modes. Focus indicator hue. The visible ring is the ring-focus shadow token. */
+  --status-success-text: var(--green-700); /* `green-700` light · `green-300` dark. Approved and paid labels. */
+  --status-success-bg: var(--green-100); /* `green-100` light · `green-900` dark. Approved and paid pill fill. */
+  --status-warning-text: var(--amber-700); /* `amber-700` light · `amber-300` dark. Pending labels. */
+  --status-warning-bg: var(--amber-100); /* `amber-100` light · `yellow-900` dark. Pending pill fill. */
+  --status-danger-text: var(--red-700); /* `red-700` light · `red-300` dark. Overdue labels and field error text. */
+  --status-danger-bg: var(--red-100); /* `red-100` light · `red-900` dark. Overdue pill fill. */
+  --status-info-text: var(--blue-700); /* `blue-700` light · `blue-300` dark. In-review labels and active tab counts. */
+  --status-info-bg: var(--blue-100); /* `blue-100` light · `blue-900` dark. In-review pill fill. */
+  --status-neutral-text: var(--ink-700); /* `ink-700` light · `ink-200` dark. Draft labels. */
+  --status-neutral-bg: var(--ink-100); /* `ink-100` light · `ink-940` dark. Draft pill fill. */
+  --status-neutral-dot: var(--ink-400); /* `ink-400` both themes. Status dot for not started and draft. Non-text only. */
+  --status-info-dot: var(--blue-600); /* `blue-600` light · `blue-400` dark. Status dot for in progress and in review. Non-text only. */
+  --status-warning-dot: var(--yellow-600); /* `yellow-600` both themes. Status dot and edge for pending and needs-attention. Non-text only. */
+  --status-success-dot: var(--green-600); /* `green-600` both themes. Status dot and edge for complete, approved and paid. Non-text only. */
+  --status-danger-dot: var(--red-600); /* `red-600` both themes. Status dot and edge for overdue, failed and errors. Non-text only. */
+  --chart-1: var(--blue-600); /* `blue-600` light · `blue-400` dark. First series, and the accent point on a Sparkline. */
+  --chart-2: var(--amber-600); /* `amber-600` light · `amber-700` dark. Second series. Under 3:1 on white, so a chart using it always has a legend and a table view. */
+  --chart-3: var(--violet-600); /* `violet-600` light · `violet-400` dark. Third series. A fourth series never gets a new hue: it folds into chart-other. */
+  --chart-4: var(--ink-900); /* Legacy: the platform kit's pipeline slabs. New charts stop at chart-3, then chart-other. */
+  --chart-5: var(--blue-200); /* Legacy: the platform kit's pipeline slabs. New charts stop at chart-3, then chart-other. */
+  --chart-other: var(--ink-500); /* `ink-500`, both modes. "Other" and the 4th+ series folded together, and the Sparkline line. */
+  --chart-teal: var(--teal-600); /* `teal-600` light · `teal-400` dark. A single-hue map or heatmap view that needs its own colour beside chart-1 and chart-3 views. Not a categorical series. */
+  --chart-seq-1: var(--blue-800); /* Ordinal ramp, step 1 of 4 (FunnelChart top stage). `blue-800` light · `blue-200` dark: the most contrast. */
+  --chart-seq-2: var(--blue-600); /* Ordinal ramp, step 2 of 4. `blue-600` light · `blue-300` dark. */
+  --chart-seq-3: var(--blue-400); /* Ordinal ramp, step 3 of 4. `blue-400`, both modes. */
+  --chart-seq-4: var(--blue-300); /* Ordinal ramp, step 4 of 4 and any later stage. `blue-300` light · `blue-500` dark. */
+  --blueprint-rule-fine: rgba(255, 255, 255, 0.045); /* 50px minor grid on dark technical panels. */
+  --blueprint-rule-major: rgba(0, 60, 255, 0.16); /* 250px major grid on dark technical panels. */
+  --blueprint-glow-blue: rgba(0, 60, 255, 0.3); /* Radial blue glow behind blueprint artwork. */
+  --blueprint-glow-amber: rgba(254, 181, 23, 0.14); /* Radial amber glow in the lower-right of a blueprint banner. */
+  --blueprint-line: #5c7bff; /* Isometric linework stroke. */
+  --blueprint-panel: #0a1b4d; /* Solar panel face in blueprint artwork. */
+  --dt-map-bg: var(--ink-950); /* `ink-950`. Map viewport behind the satellite image. */
+  --dt-halo: var(--white); /* `white`. Halo and outline that separates map marks from the satellite image; selected outlines. */
+  --dt-3d-sky-top: var(--ink-100); /* `ink-100`. Top of the 3D view background gradient. */
+  --dt-3d-sky-bottom: var(--blue-200); /* `blue-200`. Bottom of the 3D view background gradient. */
+  --dt-3d-roof: var(--ink-500); /* `ink-500`. Base roof color in 3D; the tool shades it by sun angle. */
+  --dt-3d-roof-edge: var(--ink-800); /* `ink-800`. Roof outline in 3D. */
+  --dt-3d-wall: var(--ink-100); /* `ink-100`. Base wall color in 3D; shaded by sun angle. */
+  --dt-3d-wall-edge: var(--ink-400); /* `ink-400`. Wall outline in 3D. */
+  --dt-3d-obstruction: var(--ink-700); /* `ink-700`. Obstruction fill in 3D. */
+  --dt-3d-obstruction-edge: var(--ink-900); /* `ink-900`. Obstruction outline in 3D. */
+  --dt-facet-line: var(--ink-900); /* `ink-900`. Saved facet outline while another tool is open. */
+  --dt-facet-line-unsaved: var(--blue-600); /* `blue-600`. Outline of a facet that changed in the open tool. */
+  --dt-facet-fill: rgba(25, 27, 36, 0.24); /* `ink-950` at 24%. Saved facet fill. */
+  --dt-facet-fill-selected: rgba(25, 27, 36, 0.44); /* `ink-950` at 44%. Selected saved facet. */
+  --dt-facet-fill-unsaved: rgba(0, 60, 255, 0.22); /* `blue-600` at 22%. Facet with unsaved changes. */
+  --dt-facet-fill-unsaved-selected: rgba(0, 60, 255, 0.42); /* `blue-600` at 42%. Selected facet with unsaved changes. */
+  --dt-facet-fill-error: rgba(168, 28, 28, 0.3); /* `red-700` at 30%. Facet that needs attention (missing azimuth, overlap). */
+  --dt-facet-fill-error-selected: rgba(168, 28, 28, 0.5); /* `red-700` at 50%. Selected facet that needs attention. */
+  --dt-facet-stroke-error: var(--red-600); /* `red-600`. Outline of a facet that needs attention. */
+  --dt-facet-highlight: rgba(0, 60, 255, 0.2); /* `blue-600` at 20%. Facet highlighted from the Facets list. */
+  --dt-facet-arrow: var(--amber-500); /* `amber-500`. Azimuth arrow on a facet. */
+  --dt-facet-arrow-edge: rgba(25, 27, 36, 0.55); /* `ink-950` at 55%. Outline on the azimuth arrow. */
+  --dt-draw: var(--blue-600); /* `blue-600`. Lines and points being drawn, snap rings, handles. */
+  --dt-point: var(--white); /* `white`. Fill of an end point or draft point. */
+  --dt-midpoint: rgba(255, 255, 255, 0.9); /* `white` at 90%. Midpoint handle fill. */
+  --dt-guide: var(--amber-500); /* `amber-500`. Angle guides, angle arc, panel snap line, gutter line. */
+  --dt-align: var(--green-600); /* `green-600`. Align-to-angles line (desktop, hold Shift + S). */
+  --dt-dimension: var(--white); /* `white`. Dimension label fill on the map. */
+  --dt-dimension-edge: rgba(25, 27, 36, 0.85); /* `ink-950` at 85%. Dimension label outline. */
+  --dt-loupe-target: rgba(255, 255, 255, 0.6); /* `white` at 60%. Center target inside the magnifier. */
+  --dt-length: var(--white); /* `white`. Edge length labels on the map (with dt-halo-text). */
+  --dt-length-rake: var(--green-300); /* `green-300`. Rake length labels. */
+  --dt-panel: var(--ink-950); /* `ink-950`. Solar panel face. */
+  --dt-panel-edge: rgba(255, 255, 255, 0.55); /* `white` at 55%. Panel outline. */
+  --dt-panel-off: rgba(25, 27, 36, 0.32); /* `ink-950` at 32%. Panel slot not in the design. */
+  --dt-panel-off-edge: rgba(255, 255, 255, 0.6); /* `white` at 60%. Outline of an empty panel slot. */
+  --dt-panel-highlight: rgba(224, 158, 10, 0.88); /* `amber-600` at 88%. Panels when Color panels is on. */
+  --dt-panel-highlight-edge: rgba(255, 255, 255, 0.8); /* `white` at 80%. Outline of highlighted panels. */
+  --dt-panel-ghost: rgba(0, 60, 255, 0.28); /* `blue-600` at 28%. Preview of panels about to be added (desktop Cmd-drag). */
+  --dt-panel-invalid: var(--red-600); /* `red-600`. Outline of a panel that breaks a setback or overlaps. */
+  --dt-obstruction: rgba(220, 43, 43, 0.38); /* `red-600` at 38%. Obstruction fill. */
+  --dt-obstruction-edge: var(--red-600); /* `red-600`. Obstruction outline. */
+  --dt-edge-eave: var(--edge-pink); /* `edge-pink`. Eave. */
+  --dt-edge-valley: var(--edge-lime); /* `edge-lime`. Valley. */
+  --dt-edge-hip: var(--edge-cyan); /* `edge-cyan`. Hip. */
+  --dt-edge-ridge: var(--edge-violet); /* `edge-violet`. Ridge. */
+  --dt-edge-rake: var(--edge-maroon); /* `edge-maroon`. Rake. */
+  --dt-edge-wall: var(--edge-red); /* `edge-red`. Wall flashing. */
+  --dt-edge-step: var(--edge-teal); /* `edge-teal`. Step flashing. */
+  --dt-edge-parapet: var(--edge-blue); /* `edge-blue`. Parapet. */
+  --dt-edge-transition: var(--edge-green); /* `edge-green`. Transition. */
+  --dt-edge-none: var(--ink-500); /* `ink-500`. Edge with no type yet. */
+  --dt-edge-gutter: var(--amber-500); /* `amber-500`. Gutter line along an eave. */
+  --dt-edge-fill: rgba(25, 27, 36, 0.18); /* `ink-950` at 18%. Facet fill while the Edges tool is open. */
+  --dt-tree-crown: var(--foliage-500); /* `foliage-500`. Tree crown outline and 3D crown base. Varied per tree. */
+  --dt-tree-crown-fill: rgba(58, 112, 50, 0.42); /* `foliage-500` at 42%. Tree crown fill on the map. */
+  --dt-tree-crown-fill-selected: rgba(58, 112, 50, 0.55); /* `foliage-500` at 55%. Selected tree crown. */
+  --dt-tree-trunk: var(--bark-500); /* `bark-500`. Trunk on the map, in 3D and in the tree diagram. Varied per tree. */
+  --dt-tree-shadow: rgba(14, 21, 32, 0.28); /* Shadow ink at 28%. Tree ground shadow in 3D. */
+  --dt-tree-add: rgba(58, 112, 50, 0.3); /* `foliage-500` at 30%. Area being drawn to add trees. */
+  --dt-tree-remove: rgba(220, 43, 43, 0.18); /* `red-600` at 18%. Area being drawn to remove trees. */
+  --dt-tree-remove-edge: var(--red-600); /* `red-600`. Outline of the remove-trees area. */
+  --dt-setback: rgba(254, 181, 23, 0.38); /* `amber-500` at 38%. Fire setback band. */
+  --dt-setback-edge: rgba(224, 158, 10, 0.9); /* `amber-600` at 90%. Setback band outline. */
+  --dt-setback-ring: rgba(254, 181, 23, 0.45); /* `amber-500` at 45%. Setback ring around obstructions. */
+  --dt-glass: rgba(255, 255, 255, 0.86); /* `white` at 86% light · deep ink at 92% dark (slightly darker than `ink-950`). Toolbar, bottom bar, Facets list and other floating map controls (with dt-blur-glass). */
+  --dt-glass-hover: rgba(247, 248, 250, 0.92); /* `ink-050` at 92% light · `ink-800` at 92% dark. Floating map control hover. */
+  --dt-glass-card: rgba(255, 255, 255, 0.92); /* `white` at 92% light · deep ink at 92% dark (matches dt-glass). Floating cards over the map (Legend, Roof info). */
+  --dt-glass-sheet: rgba(255, 255, 255, 0.96); /* `white` at 96% light · deep ink at 96% dark. Desktop Data sheet. */
+  --dt-scrim: rgba(25, 27, 36, 0.4); /* `ink-950` at 40% light · deeper 60% dark. Behind confirm dialogs. */
+  --scrim-inverse: rgba(8, 13, 20, 0.62); /* Scrim behind panels and sheets on ink-950 grounds. */
+
+  --shadow-none: none; /* Flat surfaces and ghost buttons. */
+  --shadow-xs: 0 1px 2px rgba(14, 21, 32, 0.06); /* Buttons and the switch thumb. */
+  --shadow-sm: 0 1px 2px rgba(14, 21, 32, 0.06), 0 1px 3px rgba(14, 21, 32, 0.05); /* Resting card and table. */
+  --shadow-md: 0 2px 4px rgba(14, 21, 32, 0.05), 0 8px 20px rgba(14, 21, 32, 0.07); /* Interactive card on hover. */
+  --shadow-lg: 0 4px 8px rgba(14, 21, 32, 0.05), 0 18px 40px rgba(14, 21, 32, 0.1); /* Banners and raised panels. */
+  --shadow-overlay: 0 24px 64px rgba(8, 13, 20, 0.22); /* Modals, popovers and menus. */
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.1); /* Top highlight on dark fills. */
+  --ring-focus: 0 0 0 3px #c9d2e8; /* Focus ring on light surfaces. Applied with :focus-visible, never removed. */
+  --ring-focus-inverse: 0 0 0 3px rgba(255, 255, 255, 0.35); /* Focus ring on ink-950 and blue-600 surfaces. */
+  --dt-shadow-chip: 0 1px 3px rgba(14, 21, 32, 0.2); /* Small chips on the map: tree height chip, irradiance legend. */
+  --dt-shadow-loupe: 0 24px 64px rgba(8, 13, 20, 0.22), 0 0 0 1px rgba(25, 27, 36, 0.2); /* The magnifier while drawing. */
+  --dt-shadow-key: inset 0 -1px 0 #c2c7d2; /* Bottom edge on keyboard key caps (`ink-300` light, `ink-800` dark). */
+  --dt-ring-swatch: 0 0 0 1px #191b24; /* Outline on light legend swatches. */
+  --dt-halo-text: 0 0 2px rgba(14, 21, 32, 0.95), 0 1px 3px rgba(14, 21, 32, 0.8); /* text-shadow for labels on the satellite image. */
+  --dt-halo-line: 0 0 1px rgba(25, 27, 36, 0.9); /* Used in filter: drop-shadow() to lift saved facet lines off the image. */
+}
+
+/* Dark. Primitives hold the same value in both modes; only the semantic layer repoints. */
+[data-theme="dark"] {
+  --text-strong: var(--ink-050);
+  --text-body: var(--ink-200);
+  --text-muted: var(--ink-300);
+  --text-subtle: var(--ink-400);
+  --text-inverse: var(--ink-950);
+  --text-link: var(--blue-300);
+  --icon-default: var(--ink-050);
+  --surface-page: var(--ink-980);
+  --surface-card: var(--ink-960);
+  --surface-sunken: var(--ink-990);
+  --surface-chrome: var(--ink-990);
+  --surface-inverse: var(--ink-050);
+  --surface-ink: var(--ink-800);
+  --surface-brand-subtle: var(--blue-900);
+  --surface-accent-subtle: var(--yellow-900);
+  --surface-ai-subtle: var(--yellow-900);
+  --surface-hover: var(--ink-940);
+  --border-subtle: var(--ink-930);
+  --border-default: var(--ink-800);
+  --border-strong: var(--ink-400);
+  --border-brand: var(--blue-400);
+  --border-inverse: rgba(0, 0, 0, 0.12);
+  --text-accent: var(--amber-300);
+  --text-accent-inverse: var(--amber-700);
+  --text-brand: var(--blue-200);
+  --text-on-inverse: var(--ink-700);
+  --border-brand-subtle: var(--blue-700);
+  --border-danger: var(--red-300);
+  --surface-inverse-subtle: rgba(25, 27, 36, 0.08);
+  --track-default: var(--ink-940);
+  --track-inverse: rgba(0, 0, 0, 0.16);
+  --track-fill: var(--blue-400);
+  --action-primary-hover: var(--blue-500);
+  --action-primary-active: var(--blue-400);
+  --action-secondary: var(--ink-700);
+  --action-secondary-hover: var(--ink-600);
+  --action-accent-hover: var(--amber-300);
+  --action-disabled-bg: var(--ink-940);
+  --action-disabled-text: var(--ink-600);
+  --status-success-text: var(--green-300);
+  --status-success-bg: var(--green-900);
+  --status-warning-text: var(--amber-300);
+  --status-warning-bg: var(--yellow-900);
+  --status-danger-text: var(--red-300);
+  --status-danger-bg: var(--red-900);
+  --status-info-text: var(--blue-300);
+  --status-info-bg: var(--blue-900);
+  --status-neutral-text: var(--ink-200);
+  --status-neutral-bg: var(--ink-940);
+  --status-info-dot: var(--blue-400);
+  --chart-1: var(--blue-400);
+  --chart-2: var(--amber-700);
+  --chart-3: var(--violet-400);
+  --chart-teal: var(--teal-400);
+  --chart-4: var(--ink-200);
+  --chart-seq-1: var(--blue-200);
+  --chart-seq-2: var(--blue-300);
+  --chart-seq-4: var(--blue-500);
+  --dt-glass: rgba(18, 20, 29, 0.92);
+  --dt-glass-hover: rgba(59, 64, 80, 0.92);
+  --dt-glass-card: rgba(18, 20, 29, 0.92);
+  --dt-glass-sheet: rgba(18, 20, 29, 0.96);
+  --dt-scrim: rgba(8, 13, 20, 0.6);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40), 0 1px 3px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.36), 0 8px 20px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.36), 0 18px 40px rgba(0, 0, 0, 0.52);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.64);
+  --shadow-inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ring-focus: 0 0 0 3px rgba(92, 123, 255, 0.45);
+  --dt-shadow-key: inset 0 -1px 0 #3b4050;
+}
+
+:root {
+  --space-0: 0px; /* Collapse a gap without removing the rule. */
+  --space-1: 4px; /* Icon to label inside a button; icon-to-dot spacing inside a pill. */
+  --space-2: 8px; /* Label to control. */
+  --space-3: 12px; /* Between sibling controls in a row. */
+  --space-4: 16px; /* Inside a dense card; page gutter at 393px. */
+  --space-5: 20px; /* Table cell horizontal padding. */
+  --space-6: 24px; /* Default card padding and desktop gutter. */
+  --space-7: 32px; /* Between cards in a grid. */
+  --space-8: 40px; /* Between a heading and the block under it. */
+  --space-9: 48px; /* Between sub-sections. */
+  --space-10: 64px; /* Section padding on a narrow screen. */
+  --space-11: 80px; /* Section padding on a tablet. */
+  --space-12: 112px; /* Marketing section padding on desktop. */
+  --container-max: 1240px; /* Widest content column. */
+  --container-narrow: 760px; /* Reading column for long-form text. */
+  --gutter: 24px; /* Page side padding. Step down to space-4 below 480px. */
+  --section-y: 112px; /* Vertical rhythm between marketing sections. */
+  --card-pad: 24px; /* Default padding inside a Card. */
+  --field-height: 44px; /* Input and Select height. Meets the 44px touch target at 393px. */
+  --control-height-sm: 32px; /* Small button. Pointer-only contexts, never a primary mobile action. On the 4px grid. */
+  --control-height: 44px; /* Default button height and the minimum touch target. */
+  --control-height-lg: 52px; /* Hero and full-width mobile calls to action. */
+  --app-sidebar-w: 244px; /* Platform sidebar. Collapses to an overlay below 768px. */
+  --app-topbar-h: 60px; /* Platform top bar. */
+
+  --radius-xs: 4px; /* Chips and inline tags. */
+  --radius-sm: 8px; /* Focus-visible outline rounding. */
+  --radius-md: 12px; /* Buttons, inputs, selects. */
+  --radius-lg: 16px; /* Cards and tables. */
+  --radius-xl: 20px; /* Panels and modals. */
+  --radius-2xl: 24px; /* Full-bleed feature blocks. */
+  --radius-pill: 999px; /* Badges, status pills, switch tracks. */
+  --radius-control: 8px; /* Alias used by every control. Change this, not radius-md, to restyle controls. */
+  --radius-card: 16px; /* Alias used by Card, StatCard and DataTable. */
+  --radius-panel: 20px; /* Alias used by panels and modals. */
+  --border-width: 1px; /* Default hairline. */
+  --border-width-strong: 1.5px; /* Emphasised edge on dark surfaces. */
+  --focus-width: 3px; /* Thickness of the focus ring (ring-focus is a 3px spread). */
+
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+  --text-hero: 700 120px/0.88 var(--font-display); /* One per page, on a banner only. Drops to 34px minimum as the banner narrows. */
+  --text-display-1: 700 80px/0.92 var(--font-display); /* Marketing section openers. */
+  --text-display-2: 700 56px/0.92 var(--font-display); /* Secondary marketing headline. The largest display size that fits a 393px screen. */
+  --text-h1: 700 40px/1.1 var(--font-display); /* Page title in the platform. */
+  --text-h2: 600 28px/1.25 var(--font-display); /* Section heading. */
+  --text-h3: 600 24px/1.25 var(--font-sans); /* Card and panel heading. Inter takes over from Poppins below 24px. */
+  --text-h4: 600 20px/1.25 var(--font-sans); /* Sub-section heading inside a card. */
+  --text-body-lg: 400 20px/1.45 var(--font-sans); /* Marketing lede under a display headline. */
+  --text-body-md: 400 16px/1.45 var(--font-sans); /* Default paragraph and control text. Named body-md so it never collides with the text-body colour. */
+  --text-body-sm: 400 14px/1.45 var(--font-sans); /* Table cells, hints and footnotes. */
+  --text-body-xs: 400 12px/1.45 var(--font-sans); /* Legal and metadata. The smallest body size permitted. */
+  --text-label: 600 14px/1.3 var(--font-sans); /* Field labels, status pills, tab labels. */
+  --text-data: 500 14px/1.4 var(--font-sans); /* Numbers in tables and stat cards. Set font-variant-numeric: tabular-nums with the .tabular class so columns align. */
+  --text-eyebrow: 500 12px/1 var(--font-sans); /* The brand's signature label. Always uppercased in markup or with text-transform; never set below 12px. */
+}
+
+.hero {
+  font-family: var(--font-display);
+  font-size: 120px;
+  line-height: 0.88;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.display-1 {
+  font-family: var(--font-display);
+  font-size: 80px;
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.display-2 {
+  font-family: var(--font-display);
+  font-size: 56px;
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.h4 {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+.body-md {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+.body-xs {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.data {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+/* Foundations: motion and the extra leading and tracking steps. Type sizes and roles follow in the typography block. Components depend on
+   these, so they live here and tokens.css is the only stylesheet a page needs. */
+:root {
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-hero: 0.88;
+  --leading-tight: 0.92;
+  --leading-snug: 1.1;
+  --leading-heading: 1.25;
+  --leading-body: 1.45;
+  --leading-loose: 1.6;
+
+  --tracking-hero: -0.05em;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.02em;
+  --tracking-body: -0.005em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-mono-label: 0.14em;
+
+
+  --duration-instant: 90ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 380ms;
+  --duration-reveal: 620ms;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --transition-control: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+  --transition-surface: box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+
+  --press-scale: 0.985;
+
+  /* Tooltip entrance: spring, stiffness 380 · damping 19 · mass 1, sampled for CSS */
+  --spring-tooltip: linear(0.000, 0.022, 0.085, 0.176, 0.281, 0.396, 0.520, 0.641, 0.750, 0.849, 0.938, 1.013, 1.070, 1.115, 1.145, 1.164, 1.172, 1.171, 1.162, 1.148, 1.131, 1.112, 1.091, 1.069, 1.050, 1.032, 1.016, 1.002, 0.991, 0.983, 0.977, 0.973, 0.971, 0.970, 0.971, 0.973, 0.976, 0.980, 0.983, 0.987, 1.000);
+  --duration-tooltip: 450ms;
+  --duration-tooltip-fade: 150ms;
+  --tooltip-offset: 32px;
+  --tooltip-scale-from: 0.92;
+
+  /* Toast: same spring as the tooltip, over a much shorter travel */
+  --duration-toast: 7000ms;
+  --duration-toast-fade: 150ms;
+  --duration-toast-exit: 200ms;
+  --toast-offset: 8px;
+  --toast-inset: 16px;
+
+  /* Menu open */
+  --duration-menu: 200ms;
+  --duration-menu-close: 150ms;
+  --ease-menu: cubic-bezier(0.2, 0, 0, 1);
+  --menu-offset: 8px;
+  --menu-scale-from: 0.98;
+  --menu-row-offset: 4px;
+  --menu-row-delay: 60ms;
+  --menu-row-stagger: 20ms;
+}
+
+:root {
+  /* SubcontractorHub Design System type. Generated from tokens.json (the spec), so every size here matches
+     api/tokens.md and tokens.css exactly. Change sizes in tokens.json, not here. */
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Inter", system-ui, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Size scale, on the 4px grid. Named --size-* so they never collide with the
+     --text-* style shorthands in tokens.css or the --text-* colour tokens. */
+  --size-hero: 120px;
+  --size-display-1: 80px;
+  --size-display-2: 56px;
+  --size-h1: 40px;
+  --size-h2: 28px;
+  --size-h3: 24px;
+  --size-h4: 20px;
+  --size-body-lg: 20px;
+  --size-body-md: 16px;
+  --size-body-sm: 14px;
+  --size-body-xs: 12px;
+  --size-label: 14px;
+  --size-data: 14px;
+  --size-eyebrow: 12px;
+
+  /* Line heights: display type is set tight, near-solid */
+  --leading-hero: 0.88;
+  --leading-tight: 0.92;
+  --leading-snug: 1.1;
+  --leading-heading: 1.25;
+  --leading-body: 1.45;
+  --leading-loose: 1.6;
+
+  /* Tracking */
+  --tracking-hero: -0.05em;
+  --tracking-display: -0.04em;
+  --tracking-heading: -0.02em;
+  --tracking-body: -0.005em;
+  --tracking-eyebrow: 0.16em;
+  --tracking-mono-label: 0.14em;
+
+  /* Composed roles: use these with `font:`. One per style in the spec, plus mono. */
+  --type-hero: var(--weight-bold) var(--size-hero) / 0.88 var(--font-display);
+  --type-display-1: var(--weight-bold) var(--size-display-1) / 0.92 var(--font-display);
+  --type-display-2: var(--weight-bold) var(--size-display-2) / 0.92 var(--font-display);
+  --type-h1: var(--weight-bold) var(--size-h1) / 1.1 var(--font-display);
+  --type-h2: var(--weight-semibold) var(--size-h2) / 1.25 var(--font-display);
+  --type-h3: var(--weight-semibold) var(--size-h3) / 1.25 var(--font-sans);
+  --type-h4: var(--weight-semibold) var(--size-h4) / 1.25 var(--font-sans);
+  --type-body-lg: var(--weight-regular) var(--size-body-lg) / 1.45 var(--font-sans);
+  --type-body-md: var(--weight-regular) var(--size-body-md) / 1.45 var(--font-sans);
+  --type-body-sm: var(--weight-regular) var(--size-body-sm) / 1.45 var(--font-sans);
+  --type-body-xs: var(--weight-regular) var(--size-body-xs) / 1.45 var(--font-sans);
+  --type-label: var(--weight-semibold) var(--size-label) / 1.3 var(--font-sans);
+  --type-data: var(--weight-medium) var(--size-data) / 1.4 var(--font-sans);
+  --type-eyebrow: var(--weight-medium) var(--size-eyebrow) / 1 var(--font-sans);
+  --type-display: var(--type-display-1); /* older name, kept so existing pages keep working */
+  --size-body: var(--size-body-md);
+  --type-body: var(--type-body-md); /* the default body style; components use this name */
+  --type-mono: var(--weight-medium) var(--size-data) / 1.4 var(--font-mono);
+}
+

@@ -1,0 +1,221 @@
+@let vm = view();
+<div
+  [attr.data-theme]="vm.themeAttr"
+  style="
+    font-family: var(--font-sans);
+    color: var(--text-body);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  "
+>
+  <div style="display: flex">
+    <ds-button variant="ghost" size="sm" icon="arrow-left" (click)="vm.back($event)"
+      >Back to heatmap</ds-button
+    >
+  </div>
+  <div
+    style="
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+    "
+  >
+    <div style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0">
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--space-2) var(--space-3);
+        "
+      >
+        <h1 style="margin: 0; font: var(--type-h2); color: var(--text-strong)">
+          {{ vm.d.zip }} · {{ vm.d.city }}
+        </h1>
+        <ds-badge [tone]="vm.status.tone">{{ vm.status.label }}</ds-badge>
+      </div>
+      <p style="margin: 0; font: var(--type-body-sm); color: var(--text-muted)">{{ vm.subline }}</p>
+    </div>
+  </div>
+  <ds-tabs [tabs]="vm.viewTabs" [value]="vm.view" (valueChange)="vm.onView($event)"></ds-tabs>
+  <div class="zi-grid">
+    <div class="zi-span3 zi-fill" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card padding="var(--card-pad)" style="width: 100%; min-width: 0; box-sizing: border-box">
+        <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+          <div style="display: flex; flex-direction: column; gap: var(--space-1)">
+            <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">
+              {{ vm.status.headline }}
+            </h2>
+            <p style="margin: 0; font: var(--type-body-sm); color: var(--text-muted)">
+              Compared with the average zip code you sell in, for the same dates.
+            </p>
+          </div>
+          @for (g of vm.groups; track $index) {
+            <div style="display: flex; flex-direction: column; gap: var(--space-3)">
+              <span
+                style="
+                  font: var(--type-eyebrow);
+                  letter-spacing: var(--tracking-eyebrow);
+                  text-transform: uppercase;
+                  color: var(--text-muted);
+                "
+                >{{ g.label }}</span
+              >
+              <ul
+                style="
+                  list-style: none;
+                  margin: 0;
+                  padding: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: var(--space-4);
+                "
+              >
+                @for (i of g.items; track $index) {
+                  <li
+                    style="
+                      display: grid;
+                      grid-template-columns: 32px minmax(0, 1fr);
+                      gap: var(--space-3);
+                      align-items: start;
+                    "
+                  >
+                    <span
+                      aria-hidden="true"
+                      [attr.style]="
+                        'width: 32px; height: 32px; border-radius: var(--radius-control); display: flex; align-items: center; justify-content: center; background: ' +
+                        i.bg
+                      "
+                    >
+                      <ds-icon [name]="i.icon" [size]="vm.iconSize" [color]="i.color"></ds-icon>
+                    </span>
+                    <span
+                      style="
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--space-1);
+                        min-width: 0;
+                      "
+                    >
+                      <span style="font: var(--type-label); color: var(--text-strong)">{{
+                        i.title
+                      }}</span>
+                      <span style="font: var(--type-body-sm); color: var(--text-muted)">{{
+                        i.detail
+                      }}</span>
+                    </span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </ds-card>
+    </div>
+    <div class="zi-span1 zi-fill zi-loc" style="min-width: 0; align-self: stretch; display: grid">
+      <ds-card
+        padding="var(--card-pad)"
+        style="width: 100%; height: 100%; min-width: 0; box-sizing: border-box"
+      >
+        <h2 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">Location</h2>
+        <div
+          style="
+            box-sizing: border-box;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+          "
+        >
+          <div
+            class="zi-locmap"
+            style="
+              position: relative;
+              flex: 1 1 auto;
+              min-height: 0;
+              border-radius: var(--radius-control);
+              overflow: hidden;
+              background: var(--surface-sunken);
+            "
+          >
+            <svg
+              [attr.viewBox]="vm.d.locatorBox"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              [attr.aria-label]="vm.mapLabel"
+              style="position: absolute; inset: 0; display: block; width: 100%; height: 100%"
+            >
+              @for (n of vm.d.near; track $index) {
+                <path
+                  [attr.d]="n.d"
+                  style="
+                    fill: var(--surface-sunken);
+                    fill-rule: evenodd;
+                    stroke: var(--border-default);
+                    stroke-width: 1;
+                  "
+                ></path>
+              }
+              <path
+                [attr.d]="vm.d.zipD"
+                [attr.style]="
+                  'fill: ' +
+                  vm.zipFill +
+                  '; fill-rule: evenodd; stroke: var(--text-strong); stroke-width: 2'
+                "
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </ds-card>
+    </div>
+    @for (s of vm.stats; track $index) {
+      <div class="zi-fill zi-stat" style="min-width: 0; align-self: stretch; display: grid">
+        <ds-stat-card
+          [label]="s.label"
+          [value]="s.value"
+          [delta]="s.delta"
+          [deltaDirection]="s.dir"
+          footnote="Compared with the average zip code"
+        ></ds-stat-card>
+      </div>
+    }
+    @for (c of vm.charts; track $index) {
+      <div class="zi-span2" style="min-width: 0">
+        <ds-chart-card [title]="c.title" [subtitle]="c.subtitle" [table]="c.table">
+          @if (c.isFunnel) {
+            <ds-funnel-chart [stages]="c.data" [ariaLabel]="c.aria"></ds-funnel-chart>
+          }
+          @if (c.isBar) {
+            <ds-bar-chart
+              [data]="c.data"
+              [series]="c.series"
+              [height]="vm.chartH"
+              [valueFormat]="c.valueFormat"
+              [tickFormat]="c.tickFormat"
+              [ariaLabel]="c.aria"
+            ></ds-bar-chart>
+          }
+          @if (c.isEmpty) {
+            <p
+              style="
+                margin: 0;
+                padding: var(--space-7) var(--space-4);
+                text-align: center;
+                font: var(--type-body-sm);
+                color: var(--text-muted);
+                background: var(--surface-sunken);
+                border-radius: var(--radius-control);
+              "
+            >
+              {{ c.emptyText }}
+            </p>
+          }
+        </ds-chart-card>
+      </div>
+    }
+  </div>
+</div>

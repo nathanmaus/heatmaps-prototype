@@ -1,0 +1,28 @@
+/* Chart palette: the chart-* tokens from tokens.json, validated for colour-blind separation and
+   contrast against the card surface in each theme. Repeated here so the chart components render
+   the right colours even where an older compiled tokens.css is cached. Change tokens.json first,
+   then this block to match. chart-1..3 are the categorical order (never cycled), chart-other is
+   "Other" and the Sparkline line, chart-seq-1..4 is the ordinal ramp for funnels, chart-teal is a single-hue map shade (not a series). */
+:root, [data-theme="light"] {
+  --chart-1: #003CFF;
+  --chart-2: #E09E0A;
+  --chart-3: #7C3AED;
+  --chart-teal: #0F8A7E;
+  --chart-other: #8A91A1;
+  --chart-seq-1: #002499;
+  --chart-seq-2: #003CFF;
+  --chart-seq-3: #5C7BFF;
+  --chart-seq-4: #8FA3DF;
+}
+:root[data-theme="dark"], [data-theme="dark"] {
+  --chart-1: #5C7BFF;
+  --chart-2: #A8760A;
+  --chart-3: #9F67F5;
+  --chart-teal: #2DD4BF;
+  --chart-other: #8A91A1;
+  --chart-seq-1: #C9D2E8;
+  --chart-seq-2: #8FA3DF;
+  --chart-seq-3: #5C7BFF;
+  --chart-seq-4: #3363FF;
+}
+

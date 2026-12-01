@@ -1,0 +1,435 @@
+@let vm = view();
+<div
+  [attr.data-theme]="vm.themeAttr"
+  [attr.style]="'font-family: var(--font-sans); color: var(--text-body); background: ' + vm.bg"
+>
+  <ds-chart-card
+    title="Performance by zip code"
+    [subtitle]="vm.subtitle"
+    [value]="vm.totalLabel"
+    [table]="vm.table"
+    [resetKey]="resetKey()"
+    (viewChange)="vm.onViewChange($event)"
+  >
+    @if (vm.exportAction) {
+      <ds-button
+        dsChartCardAction
+        variant="secondary"
+        size="sm"
+        icon="download"
+        ariaLabel="Export table as CSV"
+        (click)="vm.exportAction.onClick()"
+        >Export CSV</ds-button
+      >
+    }
+    <div style="margin-bottom: var(--space-5)">
+      <ds-tabs [tabs]="vm.viewTabs" [value]="vm.view" (valueChange)="vm.onView($event)"></ds-tabs>
+    </div>
+    @if (vm.isEmpty) {
+      <div style="display: flex; flex-direction: column; gap: var(--space-4)">
+        @if (vm.showFilters) {
+          <div
+            class="hm-filters"
+            [attr.style]="
+              'display: grid; grid-template-columns: ' +
+              vm.filterCols +
+              '; gap: var(--space-3); align-items: end; width: 100%; max-width: 480px'
+            "
+          >
+            @if (vm.multiState) {
+              <ds-field label="State" htmlFor="heatmap-state" style="min-width: 0; width: 100%">
+                <ds-select
+                  id="heatmap-state"
+                  [options]="vm.stateOptions"
+                  [value]="vm.usState"
+                  (valueChange)="vm.onState($event)"
+                  style="width: 100%"
+                ></ds-select>
+              </ds-field>
+            }
+            <ds-field label="County" htmlFor="heatmap-area" style="min-width: 0; width: 100%">
+              <ds-select
+                id="heatmap-area"
+                [options]="vm.areaOptions"
+                [value]="vm.area"
+                (valueChange)="vm.onArea($event)"
+                style="width: 100%"
+              ></ds-select>
+            </ds-field>
+          </div>
+        }
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-3);
+            min-height: 320px;
+            padding: var(--space-7) var(--space-4);
+            box-sizing: border-box;
+            text-align: center;
+            background: var(--surface-sunken);
+            border-radius: var(--radius-control);
+          "
+        >
+          <ds-icon name="pin" [size]="vm.iconSize" color="var(--text-muted)"></ds-icon>
+          <h3 style="margin: 0; font: var(--type-h4); color: var(--text-strong)">
+            {{ vm.emptyTitle }}
+          </h3>
+          <p
+            style="margin: 0; max-width: 360px; font: var(--type-body-sm); color: var(--text-muted)"
+          >
+            {{ vm.emptyBody }}
+          </p>
+        </div>
+      </div>
+    }
+    @if (vm.hasData) {
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-7); align-items: flex-start">
+        <div
+          style="
+            flex: 0 1 480px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+          "
+        >
+          @if (vm.showFilters) {
+            <div
+              class="hm-filters"
+              [attr.style]="
+                'display: grid; grid-template-columns: ' +
+                vm.filterCols +
+                '; gap: var(--space-3); align-items: end'
+              "
+            >
+              @if (vm.multiState) {
+                <ds-field label="State" htmlFor="heatmap-state" style="min-width: 0; width: 100%">
+                  <ds-select
+                    id="heatmap-state"
+                    [options]="vm.stateOptions"
+                    [value]="vm.usState"
+                    (valueChange)="vm.onState($event)"
+                    style="width: 100%"
+                  ></ds-select>
+                </ds-field>
+              }
+              <ds-field label="County" htmlFor="heatmap-area" style="min-width: 0; width: 100%">
+                <ds-select
+                  id="heatmap-area"
+                  [options]="vm.areaOptions"
+                  [value]="vm.area"
+                  (valueChange)="vm.onArea($event)"
+                  style="width: 100%"
+                ></ds-select>
+              </ds-field>
+            </div>
+          }
+          <div [attr.style]="'position: relative; width: 100%; aspect-ratio: ' + vm.aspect">
+            <svg
+              [attr.viewBox]="vm.viewBox"
+              role="img"
+              [attr.aria-label]="vm.mapLabel"
+              style="display: block; width: 100%; height: 100%"
+            >
+              <g>
+                @for (p of zipPaths; track p.zip) {
+                  @let f = vm.zf['z' + p.zip];
+                  <path
+                    [attr.d]="p.d"
+                    [attr.style]="
+                      'fill: ' +
+                      f.fill +
+                      '; fill-rule: evenodd; stroke: var(--border-default); stroke-width: 1; stroke-linejoin: round; cursor: pointer'
+                    "
+                    (mouseenter)="f.enter($event)"
+                    (mouseleave)="vm.leave($event)"
+                    (click)="f.pick($event)"
+                  ></path>
+                }
+              </g>
+              <path
+                [attr.d]="vm.activeD"
+                style="
+                  fill: none;
+                  stroke: var(--text-strong);
+                  stroke-width: 2;
+                  pointer-events: none;
+                "
+              ></path>
+            </svg>
+            @if (vm.hasTip) {
+              <div
+                role="presentation"
+                [attr.style]="
+                  'position: absolute; left: clamp(116px, ' +
+                  vm.tip.left +
+                  '%, calc(100% - 116px)); top: ' +
+                  vm.tip.top +
+                  '%; transform: ' +
+                  vm.tip.transform +
+                  '; width: 232px; box-sizing: border-box; pointer-events: none; z-index: 2; background: var(--surface-card); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); padding: var(--space-2) var(--space-3); display: grid; gap: var(--space-1)'
+                "
+              >
+                <span
+                  style="
+                    font: var(--type-body-xs);
+                    font-weight: var(--weight-semibold);
+                    color: var(--text-strong);
+                  "
+                  >{{ vm.tip.zip }} · {{ vm.tip.city }}</span
+                >
+                <span
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: var(--space-2);
+                    font: var(--type-body-xs);
+                    color: var(--text-body);
+                  "
+                  ><span
+                    aria-hidden="true"
+                    [attr.style]="
+                      'width: 12px; height: 12px; border-radius: var(--radius-xs); flex: none; background: ' +
+                      vm.tip.fill
+                    "
+                  ></span
+                  ><span style="flex: 1">{{ vm.tip.primaryLabel }}</span
+                  ><span
+                    style="
+                      font-weight: var(--weight-semibold);
+                      color: var(--text-strong);
+                      font-variant-numeric: tabular-nums;
+                    "
+                    >{{ vm.tip.primary }}</span
+                  ></span
+                >
+                @if (vm.tip.hasMix) {
+                  <span
+                    style="
+                      font: var(--type-body-xs);
+                      color: var(--text-muted);
+                      padding-left: var(--space-4);
+                    "
+                    >{{ vm.tip.mix }}</span
+                  >
+                }
+                @for (x of vm.tip.extra; track $index) {
+                  <span
+                    style="
+                      display: flex;
+                      gap: var(--space-2);
+                      font: var(--type-body-xs);
+                      color: var(--text-body);
+                      padding-left: var(--space-4);
+                    "
+                    ><span style="flex: 1">{{ x.label }}</span
+                    ><span
+                      style="
+                        font-weight: var(--weight-semibold);
+                        color: var(--text-strong);
+                        font-variant-numeric: tabular-nums;
+                      "
+                      >{{ x.value }}</span
+                    ></span
+                  >
+                }
+                @if (vm.canOpen) {
+                  <span
+                    style="
+                      margin-top: var(--space-1);
+                      padding-top: var(--space-2);
+                      border-top: var(--border-width) solid var(--border-subtle);
+                      font: var(--type-body-xs);
+                      font-weight: var(--weight-medium);
+                      color: var(--text-link);
+                    "
+                    >Select for insights</span
+                  >
+                }
+              </div>
+            }
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-2)">
+            <span
+              style="
+                font: var(--type-eyebrow);
+                letter-spacing: var(--tracking-eyebrow);
+                text-transform: uppercase;
+                color: var(--text-muted);
+              "
+              >{{ vm.legendTitle }}</span
+            >
+            <ul
+              style="
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: flex;
+                flex-wrap: wrap;
+                gap: var(--space-1) var(--space-4);
+              "
+            >
+              @for (l of vm.legend; track $index) {
+                <li
+                  style="
+                    display: inline-flex;
+                    align-items: center;
+                    gap: var(--space-2);
+                    font: var(--type-body-xs);
+                    font-weight: var(--weight-medium);
+                    color: var(--text-body);
+                    font-variant-numeric: tabular-nums;
+                  "
+                >
+                  <span
+                    aria-hidden="true"
+                    [attr.style]="
+                      'width: 12px; height: 12px; border-radius: var(--radius-xs); background: ' +
+                      l.color
+                    "
+                  ></span
+                  >{{ l.label }}
+                </li>
+              }
+              <li
+                style="
+                  display: inline-flex;
+                  align-items: center;
+                  gap: var(--space-2);
+                  font: var(--type-body-xs);
+                  font-weight: var(--weight-medium);
+                  color: var(--text-body);
+                "
+              >
+                <span
+                  aria-hidden="true"
+                  style="
+                    width: 12px;
+                    height: 12px;
+                    border-radius: var(--radius-xs);
+                    box-sizing: border-box;
+                    background: var(--surface-sunken);
+                    border: var(--border-width) solid var(--border-default);
+                  "
+                ></span
+                >{{ vm.noneLabel }}
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          style="
+            flex: 1 1 280px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+          "
+        >
+          <span
+            style="
+              font: var(--type-eyebrow);
+              letter-spacing: var(--tracking-eyebrow);
+              text-transform: uppercase;
+              color: var(--text-muted);
+            "
+            >{{ vm.listTitle }}</span
+          >
+          <ol
+            style="
+              list-style: none;
+              margin: 0;
+              padding: 0;
+              display: flex;
+              flex-direction: column;
+              gap: var(--space-1);
+            "
+          >
+            @for (r of vm.list; track $index) {
+              <li>
+                <button
+                  type="button"
+                  (click)="r.pick($event)"
+                  (mouseenter)="r.enter($event)"
+                  (mouseleave)="vm.leave($event)"
+                  [attr.aria-label]="r.aria"
+                  [attr.style]="
+                    'width: 100%; min-height: var(--control-height); box-sizing: border-box; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto 16px; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); border: var(--border-width) solid ' +
+                    r.border +
+                    '; background: ' +
+                    r.bg +
+                    '; cursor: pointer; text-align: left; font: inherit; color: inherit'
+                  "
+                >
+                  <span
+                    style="
+                      font: var(--type-data);
+                      color: var(--text-muted);
+                      font-variant-numeric: tabular-nums;
+                    "
+                    >{{ r.rank }}</span
+                  >
+                  <span style="display: flex; flex-direction: column; min-width: 0"
+                    ><span style="font: var(--type-label); color: var(--text-strong)">{{
+                      r.zip
+                    }}</span
+                    ><span style="font: var(--type-body-xs); color: var(--text-muted)"
+                      >{{ r.city }} · {{ r.countLabel }}</span
+                    ></span
+                  >
+                  <span
+                    style="
+                      font: var(--type-data);
+                      color: var(--text-strong);
+                      font-variant-numeric: tabular-nums;
+                    "
+                    >{{ r.valueLabel }}</span
+                  >
+                  <ds-icon
+                    name="chevron-right"
+                    [size]="vm.chevSize"
+                    color="var(--text-muted)"
+                  ></ds-icon>
+                  <span
+                    aria-hidden="true"
+                    style="
+                      grid-column: 2 / 5;
+                      height: 4px;
+                      border-radius: var(--radius-pill);
+                      background: var(--track-default);
+                      overflow: hidden;
+                      display: block;
+                    "
+                    ><span
+                      [attr.style]="
+                        'display: block; height: 100%; width: ' +
+                        r.share +
+                        '%; background: ' +
+                        r.fill +
+                        '; border-radius: var(--radius-pill)'
+                      "
+                    ></span
+                  ></span>
+                </button>
+              </li>
+            }
+          </ol>
+          @if (vm.canExpand) {
+            <div style="display: flex">
+              <ds-button
+                variant="ghost"
+                size="sm"
+                [iconTrailing]="vm.expandIcon"
+                (click)="vm.toggleAll($event)"
+                >{{ vm.expandLabel }}</ds-button
+              >
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </ds-chart-card>
+</div>

@@ -1,0 +1,42 @@
+/* One 4-column grid for every row, so the top row lines up with the stat cards and charts below. */
+:host {
+  display: block;
+}
+.zi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  align-items: start;
+}
+.zi-span3 {
+  grid-column: span 3;
+}
+.zi-span2 {
+  grid-column: span 2;
+}
+/* Top-row cards and KPI cards fill the full row height, so cards in a row are always the same height. */
+.zi-fill > *,
+.zi-fill ds-card {
+  height: 100%;
+  box-sizing: border-box;
+}
+/* Location card: heading on top, map filling the rest. */
+.zi-loc ds-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+@media (max-width: 767px) {
+  .zi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zi-span3,
+  .zi-span2,
+  .zi-span1 {
+    grid-column: 1 / -1;
+  }
+  .zi-locmap {
+    aspect-ratio: 4 / 3;
+    flex: none;
+  }
+}
