@@ -77,6 +77,15 @@ scripts/
 
 Components are standalone, use signals (`input()`, `output()`, `computed()`), use `OnPush` change detection and run zoneless.
 
+### Page transitions
+
+A zip code's insights page and a county's market page slide in from the right over the dashboard, and Back slides them out to the right (`pages/dashboard.page.ts`).
+
+- **Timing:** in uses `--duration-slow` (380ms) with `--ease-out`; out uses `--duration-base` (220ms) with `--ease-in`. The matching millisecond values are `SLIDE_IN_MS` and `SLIDE_OUT_MS`; keep them in step with the tokens.
+- **How it works:** the dashboard and the page share one grid cell. The dashboard stays mounted, so Back returns to it exactly as it was, scrolled to where you left it. It is only hidden once a page has finished sliding in.
+- **Layering:** each layer has `isolation: isolate`, so a map tooltip can't show through a page. The stage clips horizontally, so the slide never adds a scrollbar.
+- **Reduced motion:** pages appear and disappear with no movement.
+
 ## Design system
 
 Built on the **SubcontractorHub Design System** (`nathanmaus/subhub-design-system`).
@@ -128,6 +137,20 @@ All numbers are mock data except where noted. Replace each `*.logic.ts` with typ
   - Other jobs-per-year figures are rule-of-thumb estimates.
   - Leads and drive times are mock.
 - The full data notes and the reasoning behind each rule are in the prototype's README.
+
+### Where to get the real data
+
+| Data | Used in this app | For production |
+| --- | --- | --- |
+| Zip code shapes (ZCTAs) | 2010 Census ZCTAs for California, as GeoJSON from [OpenDataDE/State-zip-code-GeoJSON](https://github.com/OpenDataDE/State-zip-code-GeoJSON) (`ca_california_zip_codes_geo.min.json`); original Census file `tl_2010_06_zcta510.zip` in [TIGER2010/ZCTA5](https://www2.census.gov/geo/tiger/TIGER2010/ZCTA5/2010/) | Current 2020-based ZCTA5 shapefile from [Census TIGER/Line Shapefiles](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). ZCTAs approximate USPS ZIP codes; some ZIPs (PO boxes, single buildings) have no shape. |
+| County and state shapes | [topojson/us-atlas](https://github.com/topojson/us-atlas) `counties-albers-10m.json`, built from Census 2017 cartographic boundary files | [Census Cartographic Boundary Files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html), or us-atlas rebuilt from a newer year |
+| County population (homes) | `TOT_POP` from [plotly/datasets minoritymajority.csv](https://github.com/plotly/datasets/blob/master/minoritymajority.csv), × 0.2 | [Census county population totals](https://www.census.gov/data/tables/time-series/demo/popest/2020s-counties-total.html), or count homes directly with ACS 5-year table B25032, `B25032_003E` (owner-occupied, 1-unit detached), from the [Census API](https://api.census.gov/data/2023/acs/acs5/groups/B25032.html) |
+| California solar and battery installs | CPUC California DG Stats, "Interconnected Project Sites" data set, data through Sep 30, 2026 | Same source, updated monthly: [California DG Stats downloads](https://www.californiadgstats.ca.gov/downloads/). PG&E, SCE and SDG&E only. |
+| Rooftop solar adoption by utility | Via the Utility Interconnection & MPU Database | Its source: EIA Form 861, Net Metering file, at [EIA Form 861 data](https://www.eia.gov/electricity/data/eia861/) |
+| Utilities, permit offices, incentives, requirements | Utility Interconnection & MPU Database (Nov 20, 2026) | Internal; ask its owner |
+| Job mix and cancellation rate | Seamless Home in SubHub, via Gandolf | SubHub's own data |
+
+Every calculation, with its formula and source, is on the **Calculations** board of the prototype canvas.
 
 ## How this was ported, and what to tighten
 

@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   DOCUMENT,
+  Injector,
+  afterNextRender,
   computed,
   effect,
   inject,
@@ -15,9 +17,16 @@ import { ZipInsightsComponent } from '../features/zip-insights/zip-insights.comp
 import { prototypeSettings } from '../shared/prototype-settings';
 import type { DateRange, JobType } from '../shared/types';
 
+/** Match --duration-slow (in) and --duration-base (out), used by the slide animations below. */
+const SLIDE_IN_MS = 380;
+const SLIDE_OUT_MS = 220;
+const reducedMotion = () =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+
 /**
  * The Heatmaps page of the Director Dashboard: page-wide Job type and date filters, the Performance by zip code
- * card and the New markets card. A zip code's insights page or a county's market page replaces the header and both cards.
+ * card and the New markets card. A zip code's insights page or a county's market page slides in from the right over
+ * the header and both cards, and Back slides it out to the right.
  */
 @Component({
   selector: 'app-dashboard-page',
@@ -32,9 +41,11 @@ import type { DateRange, JobType } from '../shared/types';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="page" [attr.data-theme]="themeAttr()">
-      <div class="column">
-        @if (!detail() && !market()) {
+    <div class="stage" [attr.data-theme]="themeAttr()">
+      <!-- The dashboard stays mounted while a page is open, so Back returns to it exactly as it was.
+           It is only hidden once a page has finished sliding in. -->
+      <div class="page layer" [hidden]="phase() === 'open'">
+        <div class="column">
           <header class="head">
             <div class="titles">
               <h1>Heatmaps</h1>
@@ -65,9 +76,6 @@ import type { DateRange, JobType } from '../shared/types';
               />
             </div>
           </header>
-        }
-        <!-- The cards stay mounted (hidden) while an insights page shows, so Back returns to them exactly as they were. -->
-        <div [hidden]="!!detail() || !!market()">
           <app-heatmap
             [range]="range()"
             [jobType]="jobType()"
@@ -75,27 +83,88 @@ import type { DateRange, JobType } from '../shared/types';
             [empty]="s.empty()"
             [multiState]="s.multiState()"
             [resetKey]="resetKey()"
-            (openZip)="openZip($event)"
+            (openZip)="openPage({ detail: $event })"
           />
-        </div>
-        <div [hidden]="!!detail() || !!market()">
           <app-new-markets
             [theme]="s.theme()"
             [jobType]="jobType()"
             [resetKey]="resetKey()"
-            (openCounty)="openCounty($event)"
+            (openCounty)="openPage({ market: $event })"
           />
         </div>
-        @if (market()) {
-          <app-market-insights [detail]="market()" [theme]="s.theme()" (back)="market.set(null)" />
-        }
-        @if (detail()) {
-          <app-zip-insights [detail]="detail()" [theme]="s.theme()" (back)="detail.set(null)" />
-        }
       </div>
+      @if (detail() || market()) {
+        <div
+          class="page layer detail"
+          [class.slide-in]="phase() === 'in'"
+          [class.slide-out]="phase() === 'out'"
+        >
+          <div class="column">
+            @if (market()) {
+              <app-market-insights [detail]="market()" [theme]="s.theme()" (back)="closePage()" />
+            }
+            @if (detail()) {
+              <app-zip-insights [detail]="detail()" [theme]="s.theme()" (back)="closePage()" />
+            }
+          </div>
+        </div>
+      }
     </div>
   `,
   styles: `
+    /* The dashboard and an open page share one grid cell, so a page can slide over the dashboard.
+       overflow-x: clip keeps the slide from adding a horizontal scrollbar. */
+    .stage {
+      display: grid;
+      min-height: 100vh;
+      overflow-x: clip;
+      background: var(--surface-page);
+    }
+    .layer {
+      grid-area: 1 / 1;
+      min-width: 0;
+      /* Each layer is its own stacking context, so nothing in the dashboard (like a map tooltip) shows over a page. */
+      isolation: isolate;
+    }
+    .layer[hidden] {
+      display: none;
+    }
+    .detail {
+      z-index: 1;
+      box-shadow: var(--shadow-md);
+    }
+    /* Page transitions: a zip's insights page or a county's market page slides in from the right
+       (--duration-slow, --ease-out, so it settles); Back slides it out to the right (--duration-base,
+       --ease-in, so it gets out of the way quickly). No movement with reduced motion. */
+    @keyframes slide-in {
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: none;
+      }
+    }
+    @keyframes slide-out {
+      from {
+        transform: none;
+      }
+      to {
+        transform: translateX(100%);
+      }
+    }
+    .slide-in {
+      animation: slide-in var(--duration-slow) var(--ease-out) both;
+    }
+    .slide-out {
+      animation: slide-out var(--duration-base) var(--ease-in) both;
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide-in,
+      .slide-out {
+        animation: none;
+      }
+    }
     .page {
       min-height: 100vh;
       box-sizing: border-box;
@@ -162,6 +231,11 @@ export class DashboardPage {
   protected readonly resetKey = signal(0);
   protected readonly detail = signal<unknown>(null);
   protected readonly market = signal<unknown>(null);
+  /** null: dashboard. 'in': a page sliding in over it. 'open': page only. 'out': page sliding away. */
+  protected readonly phase = signal<'in' | 'open' | 'out' | null>(null);
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  private scrollY = 0;
+  private readonly injector = inject(Injector);
 
   protected readonly rangeOptions: DsOption[] = [
     { value: 'week', label: 'This week' },
@@ -191,20 +265,45 @@ export class DashboardPage {
       }
       this.range.set('month');
       this.jobType.set('all');
+      clearTimeout(this.timer);
       this.detail.set(null);
       this.market.set(null);
+      this.phase.set(null);
       this.resetKey.update((k) => k + 1);
     });
   }
 
-  protected openZip(d: unknown) {
-    this.detail.set(d);
+  /** Open a page: remember where the dashboard was scrolled, slide the page in, then hide the dashboard. */
+  protected openPage(next: { detail?: unknown; market?: unknown }) {
+    clearTimeout(this.timer);
+    this.scrollY = window.scrollY;
+    this.detail.set(next.detail ?? null);
+    this.market.set(next.market ?? null);
     window.scrollTo(0, 0);
+    if (reducedMotion()) {
+      this.phase.set('open');
+      return;
+    }
+    this.phase.set('in');
+    this.timer = setTimeout(() => this.phase.set('open'), SLIDE_IN_MS);
   }
 
-  protected openCounty(d: unknown) {
-    this.market.set(d);
-    this.detail.set(null);
-    window.scrollTo(0, 0);
+  /** Back: show the dashboard where it was, slide the page out to the right, then remove it. */
+  protected closePage() {
+    clearTimeout(this.timer);
+    const done = () => {
+      this.detail.set(null);
+      this.market.set(null);
+      this.phase.set(null);
+    };
+    const y = this.scrollY;
+    if (reducedMotion()) {
+      done();
+    } else {
+      this.phase.set('out');
+      this.timer = setTimeout(done, SLIDE_OUT_MS);
+    }
+    // Once the dashboard is showing again, put it back where it was scrolled.
+    afterNextRender(() => window.scrollTo(0, y), { injector: this.injector });
   }
 }
