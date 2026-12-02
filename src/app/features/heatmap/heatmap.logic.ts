@@ -1535,7 +1535,7 @@ export class HeatmapLogic extends DcLogic {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   renderVals() {
-    const range = this.props.range ?? 'month';
+    const range = this.props.range ?? 'quarter';
     const job = JOB_LABEL[this.props.jobType] ? this.props.jobType : 'all';
     JOB = job;
     const jobTxt = job === 'all' ? '' : JOB_LABEL[job] + ' ';

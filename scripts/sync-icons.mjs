@@ -5,7 +5,7 @@ import path from "node:path";
 
 const DS = process.argv[2] || "../subhub-design-system";
 const ICONS = ["arrow-left", "building-bank", "cash", "download", "electric-tower", "legal", "minus", "pin", "plus", "reload",
-  "chevron-right", "chevron-up", "chevron-down", "trend-up", "trend-down", "placeholder"];
+  "chevron-right", "chevron-up", "chevron-down", "trend-up", "trend-down", "check", "placeholder"];
 
 const src = fs.readFileSync(path.join(DS, "components/core/icon-data.js"), "utf8");
 const all = JSON.parse(src.slice(src.indexOf("{"), src.lastIndexOf("}") + 1));

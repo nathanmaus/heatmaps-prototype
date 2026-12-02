@@ -18,7 +18,7 @@ import { HeatmapLogic } from './heatmap.logic';
   styleUrl: './heatmap.component.css',
 })
 export class HeatmapComponent {
-  readonly range = input<DateRange>('month');
+  readonly range = input<DateRange>('quarter');
   readonly jobType = input<JobType>('all');
   readonly theme = input<Theme>('Light');
   /** "No revenue yet": the empty state. */

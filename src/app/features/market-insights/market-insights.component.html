@@ -193,22 +193,56 @@
             @for (u of vm.d.utilities; track $index) {
               <li class="mi-row">
                 <span
-                  style="display: flex; flex-direction: column; gap: var(--space-1); min-width: 0"
+                  style="display: flex; flex-direction: column; gap: var(--space-2); min-width: 0"
                 >
-                  <span style="font: var(--type-label); color: var(--text-strong)">{{
-                    u.name
-                  }}</span>
-                  <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
-                    u.sub
-                  }}</span>
-                  <span style="font: var(--type-body-xs); color: var(--text-body)">{{
-                    u.how
-                  }}</span>
+                  <span style="display: flex; flex-direction: column; gap: var(--space-1)">
+                    <span style="font: var(--type-label); color: var(--text-strong)">{{
+                      u.name
+                    }}</span>
+                    <span style="font: var(--type-body-xs); color: var(--text-muted)">{{
+                      u.sub
+                    }}</span>
+                  </span>
+                  <dl
+                    style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); font: var(--type-body-xs)"
+                  >
+                    @for (f of u.facts; track f.label) {
+                      <dt style="color: var(--text-muted)">{{ f.label }}</dt>
+                      <dd style="margin: 0; color: var(--text-body); min-width: 0">{{ f.value }}</dd>
+                    }
+                  </dl>
+                  @if (u.hasLink) {
+                    <a
+                      [href]="u.url"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style="font: var(--type-body-xs); font-weight: var(--weight-medium); color: var(--text-link); text-decoration: underline; text-underline-offset: 2px; align-self: flex-start"
+                      >{{ u.linkText }}</a
+                    >
+                  }
                 </span>
                 <ds-badge [tone]="u.badge.tone">{{ u.badge.label }}</ds-badge>
               </li>
             }
           </ul>
+          @if (vm.d.hasUnknownUtils) {
+            <div
+              style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-3); padding-top: var(--space-3); border-top: var(--border-width) solid var(--border-subtle)"
+            >
+              <span style="flex: 1 1 240px; min-width: 0; font: var(--type-body-xs); color: var(--text-muted)">{{
+                vm.d.unknownUtils
+              }}</span>
+              @if (vm.requested) {
+                <span
+                  role="status"
+                  style="display: inline-flex; align-items: center; gap: var(--space-2); font: var(--type-body-xs); font-weight: var(--weight-medium); color: var(--status-success-text)"
+                  ><ds-icon name="check" [size]="vm.iconSize" color="var(--status-success-text)"></ds-icon>Research requested</span
+                >
+              } @else {
+                <ds-button variant="secondary" size="sm" (click)="vm.requestResearch($event)">Request research</ds-button>
+              }
+            </div>
+          }
         </div>
       </ds-card>
     </div>

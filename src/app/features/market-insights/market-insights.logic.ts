@@ -10,7 +10,7 @@ import { DcLogic } from '../../shared/dc-logic';
 import DEFAULT_DETAIL from './data/example-san-bernardino.json';
 
 export class MarketInsightsLogic extends DcLogic {
-  state = { showAll: false };
+  state = { showAll: false, requested: {} };
   componentDidUpdate(prev) {
     if (prev.detail !== this.props.detail) this.setState({ showAll: false });
   }
@@ -52,6 +52,11 @@ export class MarketInsightsLogic extends DcLogic {
       toggleAll: () => this.setState((s) => ({ showAll: !s.showAll })),
       hasIncentives: d.incentives.length > 0,
       noIncentives: d.incentives.length === 0,
+      // Request research (prototype): marks this county's unknown utilities as requested. In production it would open a
+      // research task on the database's Open gaps / next action list.
+      requested: !!this.state.requested[d.name],
+      requestResearch: () =>
+        this.setState((s) => ({ requested: Object.assign({}, s.requested, { [d.name]: true }) })),
     };
   }
 }

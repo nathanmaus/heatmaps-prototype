@@ -16,6 +16,7 @@ It has two cards and two detail pages:
   - Selecting a county opens its market page.
 - **Zip code insights.** Explains why one zip code does better or worse than average, with reasons, location, stat cards and charts for each view.
 - **County market page.** Shows a county's fit score, reasons, jobs per year by job type, utilities, permit offices, incentives, requirements and the steps before you start.
+  - **Utilities** list what working with each utility is like, biggest first: approval timeline (published, else the team's estimate) and whether pre-approval is needed, export credit, panel upgrade process, open rebates, the portal to apply through, and a link to its interconnection page. The badge is the state interconnection rule it follows (e.g. Rule 21, PUCT 25.211), **Own rules** or **Rule unclear**. Utilities with nothing on file collapse into one line with a **Request research** button (prototype only: it turns into "Research requested").
 
 Everything uses **mock data** (see Data below). The UI, interactions and design system usage are what to build from.
 
@@ -48,9 +49,11 @@ These are set in the address bar, so the page itself has no prototype controls.
 | `?theme=dark` | Light (default) or Dark |
 | `?data=empty` | Has revenue (default) or "No revenue yet" (empty states) |
 | `?states=one` | Org works in multiple states (default, shows the State filter) or one state (hides it) |
-| `?reset=1`, then any new value | Reset prototype: date range, job type, both cards' views, filters, lists and maps, and closes an open insights page. Reloading also resets. |
+| `?reset=1`, then any new value | Reset prototype: date range (back to This quarter), job type, both cards' views, filters, lists and maps, and closes an open insights page. Reloading also resets. |
 
 Settings combine, e.g. `/?theme=dark&states=one`.
+
+The page's date filter opens on **This quarter**.
 
 ## Structure
 
@@ -131,7 +134,7 @@ All numbers are mock data except where noted. Replace each `*.logic.ts` with typ
   - The job mix and cancellation rate follow Seamless Home's (Gandolf): mostly solar and battery, with about 66% of signed proposals cancelled.
   - Marketing spend by lead source is mock. Engineering needs to confirm where spend by lead source lives.
 - **New markets:**
-  - Utilities, permit offices, SolarAPP+, incentives and requirements come from the Utility Interconnection & MPU Database (Nov 20, 2026). It's deep for California, partial for 8 states, and covers utilities only elsewhere.
+  - Utilities, permit offices, SolarAPP+, incentives and requirements come from the Utility Interconnection & MPU Database (Nov 20, 2026). Each utility's approval timeline, pre-approval, export credit, panel upgrade process and interconnection page come from its National Utility Directory and Utilities tabs (`r`, `t`, `ts`, `pre`, `x`, `m`, `l` in `new-markets/data/areas_us.json`). Its application tracker and rejection log are empty, so our own approval days and rejection reasons aren't shown yet. It's deep for California, partial for 8 states, and covers utilities only elsewhere.
   - California home solar and battery installs are real 2025 counts from CPUC DG Stats.
   - Homes come from Census county population.
   - Other jobs-per-year figures are rule-of-thumb estimates.

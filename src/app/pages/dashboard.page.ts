@@ -226,7 +226,7 @@ const reducedMotion = () =>
 export class DashboardPage {
   protected readonly s = prototypeSettings();
   protected readonly themeAttr = computed(() => (this.s.theme() === 'Dark' ? 'dark' : 'light'));
-  protected readonly range = signal<DateRange>('month');
+  protected readonly range = signal<DateRange>('quarter');
   protected readonly jobType = signal<JobType>('all');
   protected readonly resetKey = signal(0);
   protected readonly detail = signal<unknown>(null);
@@ -263,7 +263,7 @@ export class DashboardPage {
         first = false;
         return;
       }
-      this.range.set('month');
+      this.range.set('quarter');
       this.jobType.set('all');
       clearTimeout(this.timer);
       this.detail.set(null);

@@ -586,25 +586,49 @@ function buildMarket(st, fips) {
           foot: r.known + ' of ' + r.ahjTotal + ' have requirements on file',
         },
   ];
-  const ST = {
-    researched: { label: 'Researched', tone: 'brand' },
-    partial: { label: 'Partly researched', tone: 'neutral' },
-    none: { label: 'Not researched', tone: 'warning' },
-  };
-  const utilities = r.us.map((u) => ({
-    name: u.name,
-    sub: [u.type, u.adopt != null ? pct(u.adopt) + ' of its homes have solar' : '']
-      .filter(Boolean)
-      .join(' · '),
-    how: u.portal
-      ? 'Apply: ' + u.portal
-      : u.timeline
-        ? 'Timeline: ' + u.timeline
-        : u.status === 'researched'
-          ? 'No portal or published timeline found'
-          : 'No process on file',
-    badge: ST[u.status],
-  }));
+  // Utilities: what working with each one is like, biggest first. From the database: the state interconnection rule it
+  // follows (badge: r), approval timeline (t: published, else the team's estimate, ts 't'), pre-approval (pre), export
+  // credit (x), panel upgrade process (m), its interconnection page (l), and open rebates on this page.
+  // Utilities with nothing on file collapse into one line (unknownUtils) with a Request research action.
+  const RULE_TONE = (x) => (x === 'Own rules' ? 'neutral' : x ? 'brand' : 'warning');
+  const onFile = (u) => u.status !== 'none' || u.t || u.l;
+  const openInc = c.incentives.filter((i) => i.status === 'Open' || i.status === 'Waitlist');
+  const incFor = (u) =>
+    openInc
+      .filter((i) => i.key !== 'ALL' && u.name.toLowerCase().includes(i.key.toLowerCase()))
+      .map((i) => i.program.replace(/^SGIP: /, 'SGIP ') + (i.status === 'Waitlist' ? ' (waitlist)' : ''));
+  const utilities = r.us
+    .filter(onFile)
+    .sort((a, b) => (b.homes || 0) - (a.homes || 0))
+    .map((u) => {
+      const facts = [];
+      facts.push({
+        label: 'Approval',
+        value: u.t
+          ? u.t + (u.ts === 't' ? ' (team estimate)' : '') + (u.pre ? '. Pre-approval needed before install' : '')
+          : u.pre
+            ? 'Pre-approval needed before install; no timeline on file'
+            : 'No timeline on file',
+      });
+      if (u.x) facts.push({ label: 'Export credit', value: u.x });
+      if (u.m) facts.push({ label: 'Panel upgrades', value: u.m });
+      const inc = incFor(u);
+      if (inc.length) facts.push({ label: 'Rebates', value: listJoin(inc, 2) });
+      if (u.portal) facts.push({ label: 'Apply through', value: u.portal });
+      return {
+        name: u.name,
+        sub: [u.type, u.homes ? compactN(u.homes) + ' homes served' : '', u.adopt != null ? pct(u.adopt) + ' have solar' : '']
+          .filter(Boolean)
+          .join(' · '),
+        facts,
+        hasLink: !!u.l,
+        url: u.l || '',
+        linkText: 'Open ' + u.name.replace(/ \(.*\)$/, '') + '’s interconnection page',
+        badge: { label: u.r || 'Rule unclear', tone: RULE_TONE(u.r) },
+      };
+    });
+  const unknownU = r.us.filter((u) => !onFile(u)).sort((a, b) => (b.homes || 0) - (a.homes || 0));
+  const unknownHomes = unknownU.reduce((t, u) => t + (u.homes || 0), 0);
   const ahj = c.ahj.map((x) => ({
     name: x[0],
     sub: x[1]
@@ -738,6 +762,15 @@ function buildMarket(st, fips) {
       'Data as of ' + AS_OF,
     ].join(' · '),
     utilities,
+    hasUnknownUtils: unknownU.length > 0,
+    unknownUtils: unknownU.length
+      ? plural(unknownU.length, 'utility', 'utilities') +
+        (unknownHomes ? ' (' + compactN(unknownHomes) + ' homes)' : '') +
+        (unknownU.length === 1 ? ' has' : ' have') +
+        ' no process on file yet: ' +
+        listJoin(unknownU.map((u) => u.name), 3) +
+        '.'
+      : '',
     ahj,
     incentives: active,
     closedNote: closed.length ? 'Closed: ' + closed.join('; ') + '.' : '',
